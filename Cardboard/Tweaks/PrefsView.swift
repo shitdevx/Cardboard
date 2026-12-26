@@ -31,7 +31,6 @@ struct PrefsView: View {
                     Toggle("Disable Icon Parallax", isOn: gp.keyBinding([GPKey.iconParallax]))
                     Toggle("Disable Seconds on Clock Icon", isOn: gp.keyBinding([GPKey.sbClockSec]))
                     Toggle("Show Hidden Applications", isOn: gp.keyBinding([GPKey.sbHiddenIcons]))
-                    Toggle("Hide Icon Labels", isOn: gp.keyBinding([GPKey.iconLabels]))
                 } header: {
                     HeaderLabel("Home Screen", symbol: "house")
                 }
