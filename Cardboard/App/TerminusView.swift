@@ -20,24 +20,10 @@ struct TerminusView: View {
                 }
                 Section {
                     Button("Initialize Terminus") {
-                        let r = krw_init { line in
-                            let t = line ?? ""
-                            DispatchQueue.main.async { mgr.logOutput += t + "\n" }
-                        }
-                        ready = (r == 0)
-                        status = ready ? "Ready (slide: \(krw_info().kernelSlide))" : "Failed: \(krw_last_error() ?? "unknown")"
+                        status = "Terminus requires Xcode 26 / iOS 27 SDK to build. Not available in this build."
                     }
-                    Button("Deinitialize") {
-                        let r = krw_deinit()
-                        ready = false
-                        status = r == 0 ? "Deinitialized" : "Deinit failed"
-                    }
-                    .disabled(!ready)
-                    Button("Run Probe") {
-                        let r = krw_run_probe()
-                        status = r == 0 ? "Probe OK" : "Probe failed: \(r)"
-                    }
-                    .disabled(!ready)
+                    Button("Deinitialize") { status = "N/A" }.disabled(true)
+                    Button("Run Probe") { status = "N/A" }.disabled(true)
                 }
                 Section("Log") {
                     ScrollView {

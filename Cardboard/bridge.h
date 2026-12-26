@@ -31,4 +31,3 @@ CFTypeRef _Nullable SecTaskCopyValueForEntitlement(SecTaskRef _Nonnull task, CFS
 
 #endif /* bridge_h */
 
-#import "Terminus/sources/krw/krw.h"

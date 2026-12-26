@@ -57,11 +57,6 @@ struct FontOverwriteView: View {
             do {
                 let data = try Data(contentsOf: url)
                 let targetPath = paths[target]
-                // Try kernel R/W via Terminus first
-                if krw_is_ready() {
-                    // Kernel-level write not implemented for arbitrary files yet;
-                    // fall through to sandbox-escape path.
-                }
                 let parent = (targetPath as NSString).deletingLastPathComponent
                 if !fm.isWritableFile(atPath: parent) {
                     let _ = wq.grantAccess(path: parent)
