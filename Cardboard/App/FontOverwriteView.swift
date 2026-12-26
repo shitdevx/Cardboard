@@ -51,10 +51,9 @@ struct FontOverwriteView: View {
         }
     }
 
-    private func handleImport(_ result: Result<[URL], Error>) {
+    private func handleImport(_ result: Result<URL, Error>) {
         switch result {
-        case .success(let urls):
-            guard let url = urls.first else { return }
+        case .success(let url):
             do {
                 let data = try Data(contentsOf: url)
                 let targetPath = paths[target]
