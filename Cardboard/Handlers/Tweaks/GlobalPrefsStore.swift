@@ -34,6 +34,7 @@ enum GPKey {
     static let iconParallax = "SBDisableParallax"
     static let sbClockSec = "SBDisableClockIconSecondsHand"
     static let sbHiddenIcons = "SBIconVisibility"
+    static let iconLabels = "SBHideIconLabels"
 
     // lock screen & layout
     static let glassButtons = "SBDisallowGlassButtons"
